@@ -26,8 +26,25 @@ const meals =
   "2026-12-14": {"breakfast": ["French Toast Sticks", "Fruit · Milk"], "lunch": ["Chicken Bites", "Graham Crackers · Waffle Fries · Fruit · Milk"], "special-label": "School in Session"},
   "2026-12-15": {"breakfast": ["Mini Donuts", "Yogurt · Fruit · Milk"], "lunch": ["Chicken & Noodles", "Roll · Cooked Carrots · Treat · Fruit · Milk"]},
   "2026-12-16": {"breakfast": ["Apple Frudel", "Cherry Frudel · Go-Gurt · Fruit · Milk"], "lunch": ["Hamburger", "Chips · Carrot Sticks · Fruit · Milk"]},
-  "2026-12-17": {"breakfast": ["Pop Tart", "Fruit · Milk"], "lunch": ["Cheesy Pull Apart", "Carrot Sticks · Marinara · Fruit · Milk"]}
+  "2026-12-17": {"breakfast": ["Pop Tart", "Fruit · Milk"], "lunch": ["Cheesy Pull Apart", "Carrot Sticks · Marinara · Fruit · Milk"]},
+  "2027-01-05": {"breakfast": ["Waffle Crackers", "Yogurt Cup · Fruit · Milk"], "lunch": ["Crispy Chicken Sandwich", "Waffle Fries · Fruit · Milk"]},
+  "2027-01-06": {"breakfast": ["Cherry Frudel or Apple Frudel", "Go-Gurt · Fruit · Milk"], "lunch": ["Cheesy Chicken & Rice", "Ranchero Beans · Salsa · Fruit · Milk"]},
+  "2027-01-07": {"breakfast": ["Cheesy Eggs", "Toast · Fruit · Milk"], "lunch": ["Spaghetti", "Garlic Breadsticks · Salad · Fruit · Milk"]},
+  "2027-01-08": {"breakfast": ["Biscuit & Gravy", "Sausage · Fruit · Milk"], "pizzaCampus": "ES & IS", "lunch": ["Hamburger", "Chips · Carrot Sticks · Fruit · Milk"]},
+  "2027-01-12": {"breakfast": ["Pancakes", "Peanut Butter · Fruit · Milk"], "lunch": ["Sweet & Sour Chicken", "Rice · Broccoli · Fruit · Milk"]},
+  "2027-01-13": {"breakfast": ["Cherry Frudel or Apple Frudel", "Go-Gurt · Fruit · Milk"], "lunch": ["BBQ Sandwich", "Pickle Spears · Baked Beans · Fruit · Milk"]},
+  "2027-01-14": {"breakfast": ["Breakfast Pizza", "Fruit · Milk"], "lunch": ["Ham Egg & Cheese Croissant", "Tater Tots · Fruit Juice · Milk"]},
+  "2027-01-15": {"breakfast": ["Biscuit & Gravy", "Sausage · Fruit · Milk"], "pizzaCampus": "JHS & HS", "lunch": ["Hamburger", "Chips · Carrot Sticks · Fruit · Milk"]},
+  "2027-01-19": {"breakfast": ["Cheesy Eggs", "Toast · Fruit · Milk"], "lunch": ["Chicken Drumstick", "Loaded Mashed Potatoes · Roll · Fruit · Milk"]},
+  "2027-01-20": {"breakfast": ["Cherry Frudel or Apple Frudel", "Go-Gurt · Fruit · Milk"], "lunch": ["Chili Mac", "Cornbread Muffin · Side Salad · Fruit · Milk"]},
+  "2027-01-21": {"breakfast": ["Pancake on a Stick", "Fruit · Milk"], "lunch": ["Toasted Ham & Cheese", "Corn · Goldfish Crackers · Fruit · Milk"]},
+  "2027-01-22": {"breakfast": ["Biscuit & Gravy", "Sausage · Fruit · Milk"], "pizzaCampus": "ES & IS", "lunch": ["Cheesy Pull-Apart", "Marinara · Carrot Sticks · Treat · Fruit · Milk"]},
+  "2027-01-26": {"breakfast": ["French Toast Sticks", "Apple Slices with Peanut Butter · Milk"], "lunch": ["Baked Pasta", "Green Beans · Garlic Breadstick · Fruit · Milk"]},
+  "2027-01-27": {"breakfast": ["Cherry Frudel or Apple Frudel", "Go-Gurt · Fruit · Milk"], "lunch": ["Cheesy Chicken Nachos", "Churro Crackers · Ranchero Beans · Salsa · Fruit · Milk"]},
+  "2027-01-28": {"breakfast": ["Egg & Cheese Biscuit", "Fruit · Milk"], "lunch": ["Chicken Bites", "Cheesy Broccoli · Goldfish Cracker · Fruit · Milk"]},
+  "2027-01-29": {"breakfast": ["Biscuit & Gravy", "Sausage · Fruit · Milk"], "pizzaCampus": "JHS & HS", "lunch": ["Cheesy Pull-Apart", "Marinara · Carrot Sticks · Treat · Fruit · Milk"]}
 };
+const closures = {"2027-01-01": "Christmas Break", "2027-01-04": "No School", "2027-01-11": "No School", "2027-01-18": "No School", "2027-01-25": "No School"};
 const options = {breakfast: "Cereal & Toast", lunch: "Uncrustables & Salads"};
 const holiday = {from:"2026-12-18",through:"2026-12-31"};
 </script>
@@ -187,6 +204,21 @@ header .wrap{text-align:left}.eyebrow{justify-content:flex-start}
 .daily,#notice{display:flex;padding:6pt}
 .daily h2{font-size:11pt}
 }
+html.january{--ink:#102d51;--paper:#f4f9fd;--ever:#15536d;--berry:#a11e45;--line:#ccdeeb;--muted:#405770;--gold:#cdeaff}
+.january header{background:#10294e;color:white}
+.january #scene:after{background:linear-gradient(to right,#10294e,transparent 29%,transparent 81%,#10294e)}
+.january article:not(.today) .date{background:#e0effb;border-color:#ccdeeb}
+.january .meal.lunch .mealName{color:#952144}
+.january .meal .mealName{color:#115671}
+.january .daily{background:#e4f2fc;border-color:#c7deed}
+.january .daily div+div{border-color:#b6d3e6}
+.january .note{background:#fce9ef;color:#851936;font-size:.81rem}
+#schoolDates{border-left:4px solid var(--ever);background:#e3f0f9;margin:0 0 20px;padding:12px 17px;font-size:.89rem;line-height:1.65}
+#schoolDates strong{color:#13435d}
+.month,#month{max-width:100%;min-width:0}
+#month select{font:inherit;letter-spacing:inherit;padding:5px 8px;background:white;cursor:pointer}
+@media(max-width:420px){#month select{font-size:1.35rem}}
+@media print{#schoolDates{margin:0 0 4pt;padding:2pt 6pt;font-size:8.5pt}#month select{appearance:none;border:none;padding:0}}
 </style>
 </head>
 <body>
@@ -211,6 +243,7 @@ header .wrap{text-align:left}.eyebrow{justify-content:flex-start}
 </div>
 </div>
 <div class="sr" role="status" id="status"></div>
+<div id="schoolDates" hidden></div>
 <div id="dates"></div>
 <section id="empty" hidden><h2></h2><p></p></section>
 <section class="daily" id="daily">
@@ -311,6 +344,59 @@ const icons={
 };
 const icon = name=>'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
+// January's snow day illustration echoes the two printed menu covers.
+function snowDay(){
+ let seed=127;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
+ const use=(id,x,y,scale=1)=>'<use href="#'+id+'" transform="translate('+x+' '+y+') scale('+scale+')"/>';
+ const flakes=repeat(85,()=>'<circle cx="'+(rand()*830)+'" cy="'+(rand()*212)+'" r="'+(.6+rand()*1.7)+'" opacity="'+(.4+rand()*.6)+'"/>');
+ const pines=repeat(26,i=>use('pine',90+i*30,213,rand()*.48+.35));
+ $('scene').innerHTML=`<svg viewBox="0 0 840 260" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" fill="#f6fbff">
+ <defs>
+ <radialGradient id="jSky"><stop stop-color="#3e72a4"/><stop offset="1" stop-color="#10294e"/></radialGradient>
+ <linearGradient id="ice" x2="1" y2=".45"><stop stop-color="#fff"/><stop offset=".8" stop-color="#f3fcff"/><stop offset="1" stop-color="#c5e4f4"/></linearGradient>
+ <g id="crystal" stroke="#cae9ff" stroke-width="1.6" fill="none" stroke-linecap="round">
+ ${repeat(6,i=>'<path transform="rotate('+i*60+')" d="M0 0V-14M-4-11 0-7 4-11"/>')}</g>
+ <g id="pine"><path fill="currentColor" d="M-3 0v-14h-31l18-28h-12l16-26h-7L0-104l19 36h-7l16 26H16l18 28H3V0Z"/>
+ <path fill="#c1e2f1" d="M0-106l14 28-14-6-13 6Zm-14 40-12 22 19-8 14 3 12-7-26-2Zm-4 27-16 25 22-8 11 5 25-11-30 4Z"/></g>
+ </defs>
+ <ellipse cx="448" cy="169" rx="398" ry="169" fill="url(#jSky)"/>
+ ${flakes}${use('crystal',249,61,1.15)}${use('crystal',350,110,.68)}${use('crystal',530,29,.83)}${use('crystal',712,56,1.12)}${use('crystal',589,76,.65)}
+ <path fill="#4072a1" d="M0 200q125-65 290-43t278 4 272-22v121H0Z"/>
+ <g color="#2c5983">${pines}</g>
+ <g color="#1c476c">${use('pine',258,231,1.28)}${use('pine',309,218,1.47)}${use('pine',702,219,1.22)}${use('pine',759,229,1.54)}</g>
+ <path fill="#b8dff1" d="M0 233q244-72 431-37t409-8v72H0Z"/>
+ <path fill="#f4fbff" d="M0 203q201 43 424 6t416-9v60H0Z"/>
+ <ellipse cx="511" cy="233" rx="189" ry="10" fill="#b9deef"/>
+ <g transform="translate(445 109)">
+ <path d="M-38 55l-61-52m19 15-4-21M38 56L96 8m-25 9 8-23" stroke="#985c49" stroke-linecap="round" fill="none" stroke-width="6"/>
+ <ellipse cy="70" rx="64" ry="59" fill="url(#ice)"/>
+ <circle r="47" fill="url(#ice)"/>
+ <g fill="#172e53"><circle cx="-12" cy="-5" r="4"/><circle cx="19" cy="-5" r="4"/>
+ <circle cy="64" r="4"/><circle cy="86" r="4"/><circle cy="108" r="4"/></g>
+ <path d="M-12 13q15 16 34 0" stroke="#213e5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path fill="#f88a37" d="M2 1q-8 5 0 10L43 5Z"/>
+ <circle cx="-24" cy="7" r="5" fill="#fac7c5"/>
+ <path fill="#091c3c" d="M-33-83h64l6 52h-74Z"/><path stroke="#df3454" stroke-width="10" d="M-36-44h72"/>
+ <rect x="-54" y="-38" width="108" height="12" rx="6" fill="#091c3c"/>
+ <rect x="22" y="37" width="22" height="57" rx="5" fill="#c62c4d"/><path d="M22 74h22m-22 10h22" stroke="#ffd2cb" stroke-width="4"/>
+ <rect x="-46" y="28" width="93" height="21" rx="10" fill="#ec4163"/>
+ </g>
+ <g transform="translate(591 138)">
+ <g fill="#f6a343"><ellipse cx="-24" cy="92" rx="23" ry="9"/><ellipse cx="24" cy="92" rx="23" ry="9"/></g>
+ <path fill="#102746" d="M-41 10Q-84 65-58 70l20-14h78q44 37 22-18L42 9Z"/>
+ <ellipse rx="56" ry="69" cy="24" fill="#132b4e"/>
+ <ellipse rx="43" ry="46" cy="44"/><ellipse rx="39" ry="32" cy="-3"/>
+ <circle r="3.5" cx="-16" cy="-6" fill="#0f274a"/><circle r="3.5" cx="12" cy="-6" fill="#0f274a"/>
+ <path d="M-12 1h20L-3 14Z" fill="#f8a342"/>
+ <path d="M-46-26a46 44 0 0 1 92 0Z" fill="#d73153"/>
+ <circle cy="-72" r="12" fill="#ff8fa4"/><rect x="-49" y="-31" rx="7" width="98" height="13" fill="#ff96a7"/>
+ <rect x="-43" y="24" width="88" height="17" rx="8" fill="#e94460"/>
+ <rect x="17" y="33" width="16" height="31" rx="4" fill="#dd3455"/><path stroke="#ffbdb5" stroke-width="3" d="M17 51h16m-16 7h16"/>
+ </g></svg>`;
+}
+
 function landscape(winter){
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
  let seed=184;
@@ -398,29 +484,58 @@ function card(day,grouped){
    const heading=el(grouped?"h5":"h4","mealName");
    heading.innerHTML=icon(kind)+(kind==="breakfast"?"Breakfast":"Lunch");
    section.append(heading,el("strong",null,main),el("p",null,sides));
-   const extra=kind==="breakfast"?item["special-label"]:item.campus;
+   const extra=kind==="breakfast"?item["special-label"]:
+     item.pizzaCampus?"Domino’s @ "+item.pizzaCampus:item.campus;
    if(extra)section.append(el("span","note",extra));
    block.append(section);
  }
  return block;
 }
+function showClosures(month){
+ const box=$("schoolDates");
+ box.replaceChildren();
+ const notes=Object.entries(closures).filter(([day])=>day.startsWith(month)&&(full||day>=today));
+ box.hidden=notes.length===0;
+ if(!notes.length)return;
+ const groups=new Map();
+ for(const [day,label] of notes){
+   if(!groups.has(label))groups.set(label,[]);
+   groups.get(label).push(day);
+ }
+ for(const [label,days] of groups){
+   const line=el("p");
+   const when=days.map((d,i)=>i?Number(d.slice(-2)):fmt(d,{month:"long",day:"numeric"})).join(", ");
+   line.append(el("strong",null,label==="No School"?"No school":label),document.createTextNode(" · "+when));
+   box.append(line);
+ }
+}
 function render(){
  const nowMonth=today.slice(0,7);
- const month=selected||months.find(m=>m>=nowMonth)||months.at(-1)||nowMonth;
+ // Default to the next actual meal, including when the current month ends early.
+ const firstAvailable=dates.find(day=>day>=today);
+ const month=selected||firstAvailable?.slice(0,7)||months.at(-1)||nowMonth;
  const name=fmt(month+"-01",{month:"long",year:"numeric"});
  const visible=dates.filter(d=>d.startsWith(month)&&(full||d>=today));
  const winter=month==="2026-12"&&today<=holiday.through;
- if(!embedded)landscape(winter);
+ const january=month==="2027-01";
+ document.documentElement.classList.toggle("january",january);
+ if(!embedded){if(january)snowDay();else landscape(winter)}
+ showClosures(month);
  $("month").textContent=name;
  if(months.length>1){
    const select=el("select");select.setAttribute("aria-label","Menu month");
    for(const m of months) select.add(new Option(fmt(m+"-01",{month:"long",year:"numeric"}),m,false,m===month));
-   select.onchange=()=>{selected=select.value;full=selected<nowMonth;render();$("month").querySelector("select").focus()};
+   select.onchange=()=>{
+     selected=select.value;
+     full=!dates.some(day=>day.startsWith(selected)&&day>=today);
+     render();
+     $("month").querySelector("select").focus();
+   };
    $("month").replaceChildren(select);
  }
  $("all").setAttribute("aria-pressed",full);
  $("up").setAttribute("aria-pressed",!full);
- $("open").href="?month="+month+(full?"&view=month":"");
+ $("open").href=selected||full?"?month="+month+(full?"&view=month":""):"./";
  $("dates").replaceChildren();
  const weeks=new Map();
  for(const d of visible){
@@ -442,7 +557,7 @@ function render(){
    for(const day of week)grid.append(card(day,grouped));
    group.append(grid);$("dates").append(group);
  }
- $("notice").hidden=!winter;
+ $("notice").hidden=!(winter || (january&&today>=holiday.from&&today<=holiday.through));
  $("daily").hidden=!visible.length;
  $("empty").hidden=!!visible.length;
  $("print").disabled=!visible.length;
@@ -454,7 +569,11 @@ function render(){
  }
  $("status").textContent=visible.length+" meal dates shown for "+name+".";
 }
-$("up").onclick=()=>{full=false;selected=null;render()};
+$("up").onclick=()=>{
+ full=false;
+ if(selected&&!dates.some(day=>day.startsWith(selected)&&day>=today))selected=null;
+ render();
+};
 $("all").onclick=()=>{full=true;render()};
 function refresh(){
  const day=centralDay();
