@@ -105,7 +105,7 @@ article{background:white;border:1px solid var(--line);box-shadow:0 4px 10px #062
 .single article{display:grid;grid-template-columns:1fr 1fr}
 .single .date{grid-column:1/-1}
 .single .meal+.meal{border:0}
-.daily{gap:20px;background:#f0ecdc;border:1px solid #e4ddc6;border-radius:12px;padding:19px 26px;margin-top:20px}
+.daily{gap:20px;background:#f0ecdc;border:1px solid #e4ddc6;border-radius:12px;padding:19px 26px;margin:20px 0 4px}
 .daily h2{font-size:1.42rem;margin-right:auto}
 .daily div{gap:12px;flex:1}
 .daily svg{flex:none;width:40px;height:40px;color:var(--ever)}
@@ -229,6 +229,11 @@ html.january{--ink:#102d51;--paper:#f4f9fd;--ever:#15536d;--berry:#a11e45;--line
 </div>
 </header>
 <main class="wrap" aria-label="School menus">
+<section class="daily" id="daily">
+<h2>Available every day</h2>
+<div><i data-icon="bowl"></i><p><b>Breakfast option</b><span id="breakfast"></span></p></div>
+<div><i data-icon="salad"></i><p><b>Lunch options</b><span id="lunch"></span></p></div>
+</section>
 <div class="tools">
 <div class="month"><span data-icon="calendar"></span><h2 id="month"></h2></div>
 <div class="actions">
@@ -244,11 +249,6 @@ html.january{--ink:#102d51;--paper:#f4f9fd;--ever:#15536d;--berry:#a11e45;--line
 <div id="schoolDates" hidden></div>
 <div id="dates"></div>
 <section id="empty" hidden><h2></h2><p></p></section>
-<section class="daily" id="daily">
-<h2>Available every day</h2>
-<div><i data-icon="bowl"></i><p><b>Breakfast option</b><span id="breakfast"></span></p></div>
-<div><i data-icon="salad"></i><p><b>Lunch options</b><span id="lunch"></span></p></div>
-</section>
 <section id="notice" hidden>
       <svg class="sc-tree"
            viewBox="0 0 110 135"
