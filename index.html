@@ -60,6 +60,7 @@ button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
 svg{display:block}
 .wrap{width:min(1180px,92%);margin-inline:auto}
 .embedded body>header{display:none}
+.embedded,.embedded body{overflow:hidden}
 .embedded main{padding-top:12px}
 .embedded .daily{margin:0;padding:13px 20px}
 .embedded .daily svg{width:32px;height:32px}
@@ -592,7 +593,7 @@ if (window.parent !== window && location.hostname === "menu.senecar7.com") {
  function reportMenuSize() {
    scheduled = false;
    if (!district.includes(host)) return;
-   const height = Math.ceil(document.body.getBoundingClientRect().height);
+   const height = Math.ceil(document.body.getBoundingClientRect().height) + 10;
    if (height > 0) window.parent.postMessage({type:"seneca-menu:height",height},host);
  }
  function measureSoon() {
@@ -618,6 +619,8 @@ if (window.parent !== window && location.hostname === "menu.senecar7.com") {
  window.addEventListener("resize",measureSoon);
  if (document.fonts) document.fonts.ready.then(measureSoon);
  measureSoon();
+ setTimeout(measureSoon,300);
+ setTimeout(measureSoon,1200);
 }
 setInterval(refresh,60000);
 window.addEventListener("pageshow",refresh);
