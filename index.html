@@ -461,9 +461,42 @@ function refresh(){
  if(day!==today){today=day;selected=null;render()}
 }
 render();
-// Notify the district embed that this document loaded and rendered successfully.
-if(window.parent!==window && location.hostname==="menu.senecar7.com"){
- window.parent.postMessage("seneca-menu:ready","*");
+// The Wix page controls its own grid row. Report the content box, never the
+// viewport's scrollHeight, which cannot shrink below the old frame height.
+if (window.parent !== window && location.hostname === "menu.senecar7.com") {
+ const district = ["https://www.senecar7.com", "https://senecar7.com"];
+ let host;
+ try { host = new URL(document.referrer).origin; } catch {}
+ let scheduled = false;
+ function reportMenuSize() {
+   scheduled = false;
+   if (!district.includes(host)) return;
+   const height = Math.ceil(document.body.getBoundingClientRect().height);
+   if (height > 0) window.parent.postMessage({type:"seneca-menu:height",height},host);
+ }
+ function measureSoon() {
+   if (!scheduled) {
+     scheduled = true;
+     requestAnimationFrame(reportMenuSize);
+   }
+ }
+ window.addEventListener("message", event => {
+   if (event.source === window.parent && district.includes(event.origin) &&
+       event.data === "seneca-menu:measure") {
+     host = event.origin;
+     measureSoon();
+   }
+ });
+ if ("ResizeObserver" in window) {
+   const sizes = new ResizeObserver(measureSoon);
+   sizes.observe(document.body);
+ } else {
+   new MutationObserver(measureSoon).observe($("dates"),{childList:true});
+ }
+ window.addEventListener("pageshow",measureSoon);
+ window.addEventListener("resize",measureSoon);
+ if (document.fonts) document.fonts.ready.then(measureSoon);
+ measureSoon();
 }
 setInterval(refresh,60000);
 window.addEventListener("pageshow",refresh);
