@@ -10,6 +10,9 @@
      Add school dates in any order. No build or Wix update required.
      The holiday banner and winter scene expire automatically. -->
 <script>
+const query=new URLSearchParams(location.search);
+const embedded=window.self!==window.top || query.get("embed")==="1";
+if(embedded)document.documentElement.classList.add("embedded");
 const meals =
 {
   "2026-12-01": {"breakfast": ["Egg & Cheese Biscuit", "Fruit · Milk"], "lunch": ["Chicken Drumsticks", "Potato Wedges · Garlic Bread · Fruit · Milk"]},
@@ -39,6 +42,8 @@ button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none!important}
 svg{display:block}
 .wrap{width:min(1180px,92%);margin-inline:auto}
+.embedded body>header{display:none}
+.embedded .tools{padding-top:12px}
 header{position:relative;isolation:isolate;background:#0a3939;overflow:hidden;color:#fff9e8}
 header .wrap{position:relative;padding:53px 0 49px}
 #scene{position:absolute;right:max(0px,calc(50% - 850px));bottom:0;width:min(68%,1010px);height:100%;z-index:-1}
@@ -193,7 +198,7 @@ header .wrap{text-align:left}.eyebrow{justify-content:flex-start}
 <p>Breakfast &amp; Lunch</p>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap" aria-label="School menus">
 <div class="tools">
 <div class="month"><span data-icon="calendar"></span><h2 id="month"></h2></div>
 <div class="actions">
@@ -360,8 +365,6 @@ function centralDay(now=new Date()){
 const fmt=(date,opts)=>new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",...opts});
 const dates=Object.keys(meals).sort();
 const months=[...new Set(dates.map(d=>d.slice(0,7)))];
-const query=new URLSearchParams(location.search);
-const embedded=window.self!==window.top || query.get("embed")==="1";
 let full=query.get("view")==="month",today=centralDay();
 let selected=months.includes(query.get("month"))?query.get("month"):null;
 $("print").hidden=embedded;
@@ -407,7 +410,7 @@ function render(){
  const name=fmt(month+"-01",{month:"long",year:"numeric"});
  const visible=dates.filter(d=>d.startsWith(month)&&(full||d>=today));
  const winter=month==="2026-12"&&today<=holiday.through;
- landscape(winter);
+ if(!embedded)landscape(winter);
  $("month").textContent=name;
  if(months.length>1){
    const select=el("select");select.setAttribute("aria-label","Menu month");
