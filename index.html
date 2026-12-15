@@ -43,6 +43,7 @@ header{position:relative;isolation:isolate;background:#0a3939;overflow:hidden;co
 header .wrap{position:relative;padding:53px 0 49px}
 #scene{position:absolute;right:max(0px,calc(50% - 850px));bottom:0;width:min(68%,1010px);height:100%;z-index:-1}
 #scene svg{width:100%;height:100%}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#0a3939 0%,transparent 23%,transparent 86%,#0a3939 100%)}
 .eyebrow,.label,.flag,.meal .mealName{font:700 .74rem/1.45 Verdana,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
@@ -457,6 +458,10 @@ function refresh(){
  if(day!==today){today=day;selected=null;render()}
 }
 render();
+// Notify the district embed that this document loaded and rendered successfully.
+if(window.parent!==window && location.hostname==="menu.senecar7.com"){
+ window.parent.postMessage("seneca-menu:ready","*");
+}
 setInterval(refresh,60000);
 window.addEventListener("pageshow",refresh);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
