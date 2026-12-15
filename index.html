@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Menus | Seneca R-7 School District</title>
+<meta name="description" content="See today's breakfast, lunch, sides and upcoming meals for Seneca R-7 School District in Seneca, Missouri.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239f2332'/%3E%3Ctext x='16' y='24' text-anchor='middle' fill='white' font-size='25' font-family='Georgia' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<!-- MENU EDITOR: Use YYYY-MM-DD keys. Each meal is [main dish, sides].
+     Add school dates in any order. No build or Wix update required.
+     The holiday banner and winter scene expire automatically. -->
+<script>
+const meals =
+{
+  "2026-12-01": {"breakfast": ["Egg & Cheese Biscuit", "Fruit · Milk"], "lunch": ["Chicken Drumsticks", "Potato Wedges · Garlic Bread · Fruit · Milk"]},
+  "2026-12-02": {"breakfast": ["Apple Frudel", "Cherry Frudel · Yogurt · Fruit · Milk"], "lunch": ["Sweet-N-Sour Chicken", "Broccoli · Rice · Fortune Cookie · Fruit · Milk"]},
+  "2026-12-03": {"breakfast": ["Pancakes", "Peanut Butter · Fruit · Milk"], "lunch": ["Chili with Crackers", "Peas · Cinnamon Roll · Fruit · Milk"]},
+  "2026-12-04": {"breakfast": ["Biscuit & Gravy", "Sausage Link · Fruit · Milk"], "lunch": ["Domino's Pizza", "Mac & Cheese · Carrot Sticks · Fruit · Milk"], "campus": "ES & IS"},
+  "2026-12-08": {"breakfast": ["Breakfast Scrambler", "Fruit · Milk"], "lunch": ["Meatloaf", "Loaded Mashed Potatoes · Biscuit · Fruit · Milk"]},
+  "2026-12-09": {"breakfast": ["Apple Frudel", "Cherry Frudel · Go-Gurt · Fruit · Milk"], "lunch": ["Cheesy Chicken Nachos", "Salsa · Refried Beans · Fruit · Milk"]},
+  "2026-12-10": {"breakfast": ["Cheese Omelet", "Toast · Fruit · Milk"], "lunch": ["Grilled Cheese", "Tomato Soup · Goldfish Crackers · Fruit · Milk"]},
+  "2026-12-11": {"breakfast": ["Biscuit & Gravy", "Sausage Link · Fruit · Milk"], "lunch": ["Domino's Pizza", "Mac & Cheese · Fresh Broccoli · Fruit · Milk"], "campus": "JHS & HS"},
+  "2026-12-14": {"breakfast": ["French Toast Sticks", "Fruit · Milk"], "lunch": ["Chicken Bites", "Graham Crackers · Waffle Fries · Fruit · Milk"], "special-label": "School in Session"},
+  "2026-12-15": {"breakfast": ["Mini Donuts", "Yogurt · Fruit · Milk"], "lunch": ["Chicken & Noodles", "Roll · Cooked Carrots · Treat · Fruit · Milk"]},
+  "2026-12-16": {"breakfast": ["Apple Frudel", "Cherry Frudel · Go-Gurt · Fruit · Milk"], "lunch": ["Hamburger", "Chips · Carrot Sticks · Fruit · Milk"]},
+  "2026-12-17": {"breakfast": ["Pop Tart", "Fruit · Milk"], "lunch": ["Cheesy Pull Apart", "Carrot Sticks · Marinara · Fruit · Milk"]}
+};
+const options = {breakfast: "Cereal & Toast", lunch: "Uncrustables & Salads"};
+const holiday = {from:"2026-12-18",through:"2026-12-31"};
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133932;--paper:#f8f7f1;--ever:#114a40;--berry:#a22435;--line:#d7ddd4;--muted:#475b58;--gold:#ffda92;--serif:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);font:16px/1.5 Verdana,Arial,sans-serif}
+body,h1,h2,h3,h4,h5,p{margin:0}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;cursor:pointer}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #0071cf;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+header{position:relative;isolation:isolate;background:#0a3939;overflow:hidden;color:#fff9e8}
+header .wrap{position:relative;padding:53px 0 49px}
+#scene{position:absolute;right:max(0px,calc(50% - 850px));bottom:0;width:min(68%,1010px);height:100%;z-index:-1}
+#scene svg{width:100%;height:100%}
+.eyebrow,.label,.flag,.meal .mealName{font:700 .74rem/1.45 Verdana,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+h1{font:700 clamp(3.5rem,6.25vw,5.6rem)/1.13 var(--serif);letter-spacing:-.05em;margin:7px 0}
+header p{font-size:1.04rem;color:#e8f5ef;letter-spacing:.015em}
+.tools,.actions,.choice,.action,.month,.meal .mealName,.daily,.daily div,.date,footer .wrap{display:flex;align-items:center}
+.tools,footer .wrap{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tools{padding:28px 0 22px}
+.month{gap:13px}
+select{font:inherit;max-width:100%;border:1px solid var(--line);border-radius:6px;color:inherit;background:white;padding:4px}
+h2{font:700 2rem/1.15 var(--serif);letter-spacing:-.035em}
+.month svg{color:var(--berry);width:28px;height:28px}
+.actions{gap:12px;flex-wrap:wrap}
+.choice,.action{font-size:.85rem;font-weight:700;border:1px solid #c9d2ca;border-radius:9px;background:white}
+.choice{padding:3px}
+.choice button{border-radius:6px;padding:10px 17px;min-height:42px}
+.choice [aria-pressed=true]{color:white;background:var(--ever)}
+.action{min-height:50px;gap:9px;padding:0 16px;text-decoration:none}
+.action svg{width:19px;height:19px}
+.week+.week{margin-top:28px}
+.week>h3{font:700 1.1rem/1.4 Verdana,sans-serif;margin-bottom:12px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+article{background:white;border:1px solid var(--line);box-shadow:0 4px 10px #062f2110;border-radius:15px;overflow:hidden}
+.date{padding:16px 21px;gap:13px;background:#e2ede7;color:var(--ink);border-bottom:1px solid #d7e3dc}
+.date b{font:700 2.4rem/1 var(--serif);letter-spacing:-.04em}
+.date h3,.date h4{font:700 1.19rem/1.3 Verdana,sans-serif;letter-spacing:-.035em}
+.today{border-color:var(--berry);box-shadow:0 0 0 1px var(--berry),0 5px 16px #6d151315}
+.today .date{background:var(--berry);color:white;border-color:var(--berry)}
+.flag{font-size:.68rem;letter-spacing:.09em;color:#632313;background:#ffe6aa;border-radius:5px;margin-left:auto;padding:4px 9px}
+.meal{margin:0 22px;padding:19px 0 21px}
+.meal+.meal{border-top:1px dashed #c6cec6}
+.meal .mealName{gap:9px;color:#8d4805;letter-spacing:.11em}
+.meal svg{width:23px;height:23px}
+.meal.lunch .mealName{color:#156049}
+.meal strong{display:block;font:700 1.42rem/1.22 var(--serif);letter-spacing:-.02em;margin:8px 0 5px}
+.meal p,.daily p{font-size:.91rem;line-height:1.6;color:var(--muted)}
+.note{display:inline-block;background:#fff3d5;color:#78420a;padding:4px 8px;margin-top:10px;border-radius:4px;font-size:.81rem;font-weight:bold}
+.single article{display:grid;grid-template-columns:1fr 1fr}
+.single .date{grid-column:1/-1}
+.single .meal+.meal{border:0}
+.daily{gap:20px;background:#f0ecdc;border:1px solid #e4ddc6;border-radius:12px;padding:19px 26px;margin-top:20px}
+.daily h2{font-size:1.42rem;margin-right:auto}
+.daily div{gap:12px;flex:1}
+.daily svg{flex:none;width:40px;height:40px;color:var(--ever)}
+.daily div+div{border-left:1px solid #ccc9b3;padding-left:32px}
+.daily b{display:block;color:var(--ink);font-size:.86rem}
+#notice{background:#103f39;color:#fff9eb;display:flex;align-items:center;gap:26px;position:relative;overflow:hidden;border-radius:15px;padding:24px 36px;margin-top:24px}
+#notice>svg{width:96px;height:auto;flex:none}
+#notice .label{color:var(--gold);margin-bottom:5px;letter-spacing:.1em}
+#notice h2{font-size:2.25rem}
+#notice p{max-width:78ch;font-size:.91rem;line-height:1.65;margin-top:7px}
+#empty{padding:32px;border-radius:12px;background:white;border:1px solid var(--line)}
+#empty p{margin-top:10px;color:var(--muted)}
+footer{font-size:.8rem;color:var(--muted);padding:24px 0 30px}
+footer a{display:inline-flex;align-items:center;gap:6px;font-weight:bold;text-underline-offset:3px}
+footer a svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1100px){
+.grid.four{grid-template-columns:repeat(2,1fr)}
+.date{gap:10px;padding:14px 16px}.date h3,.date h4{font-size:1.05rem}.date b{font-size:2rem}
+.meal{margin:0 17px}.daily{gap:14px;padding:17px}
+.daily div+div{padding-left:16px}.daily h2{font-size:1.25rem}
+}
+@media(max-width:930px){
+.daily{display:grid;grid-template-columns:1fr 1fr}
+.daily h2{grid-column:1/-1}
+.date:has(.flag){flex-wrap:wrap}
+header .wrap{padding:38px 0}
+#scene{width:62%}
+h2{font-size:1.7rem}.month{gap:8px}
+.choice button{padding:9px 11px}
+}
+@media(max-width:790px){
+.grid:not(.four){grid-template-columns:1fr}
+article:not(.four article){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.date{grid-column:1/-1}
+article:not(.four article) .meal+.meal{border:0}
+.tools{padding:20px 0 17px}
+#notice{padding:22px;gap:16px}
+#notice>svg{width:74px}
+.eyebrow{font-size:.65rem}
+header p{font-size:.89rem}
+}
+@media(max-width:650px){
+header .wrap{padding:25px 0 119px;text-align:center}
+#scene{height:132px;width:100%}
+.eyebrow{justify-content:center;font-size:.62rem;letter-spacing:.12em;gap:7px}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:15px;background:currentColor}
+h1{font-size:clamp(2.45rem,10.8vw,3.1rem);margin:4px 0}
+header p{font-size:.85rem}
+.actions{width:100%;gap:7px}
+.choice{flex:1}
+.choice button{flex:1;white-space:nowrap;font-size:.8rem;padding:8px}
+.action{padding:0 12px;font-size:.8rem}
+.grid.four,.daily{grid-template-columns:1fr}
+.daily div+div{padding:0;border:0}
+#notice{display:block}
+#notice>svg{width:55px;float:right;margin:0 0 6px 10px}
+#notice h2{font-size:1.72rem}
+#notice .label{font-size:.7rem}
+#empty{padding:22px}
+footer{padding:18px 0 24px}
+}
+@media(max-width:520px){
+.grid article:not(.four article),.grid article{display:block}
+.grid article:not(.four article) .meal+.meal{border-top:1px dashed #c6cec6}
+.meal{padding:15px 0 17px}
+.date{padding:12px 17px}
+.meal strong{font-size:1.32rem;margin:5px 0}
+.grid{gap:16px}
+}
+@media(max-width:380px){
+.action{padding:0 10px}.action span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+.choice button{font-size:.76rem;padding:6px}
+}
+@media print{
+@page{margin:10mm;size:letter portrait}
+:root{font-size:10pt}
+*{box-shadow:none!important;background:white!important;color:black!important}
+header .wrap,.tools,footer{padding:4pt 0}
+.wrap{width:100%}h1,h2,#notice h2{font-size:17pt}
+.actions,header p,svg,#scene,footer a,.eyebrow:before,.eyebrow:after{display:none!important}
+header .wrap{text-align:left}.eyebrow{justify-content:flex-start}
+.grid,.grid.four,.grid:not(.four){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5pt}
+.week,.daily,#notice,article{break-inside:avoid}
+.week+.week,.daily,#notice{margin-top:9pt}
+.week>h3{margin-bottom:4pt}
+.grid article,.grid article:not(.four article){display:block;border:1px solid #999;border-radius:0}
+.date{padding:5pt;gap:5pt;flex-wrap:wrap}.date b,.date h3,.date h4{font-size:10pt}
+.flag{font-size:7pt;padding:0}
+.meal{margin:0 5pt;padding:5pt 0}
+.meal .mealName{font-size:7pt}
+.meal strong{font-size:10pt;margin:2pt 0}
+.meal p,.note,.daily p,#notice p{font-size:8.5pt;line-height:1.28}
+.note{padding:0;margin:3pt 0 0}
+.daily,#notice{display:flex;padding:6pt}
+.daily h2{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<header>
+<div id="scene" aria-hidden="true"></div>
+<div class="wrap">
+<div class="eyebrow">Seneca R-7 School District</div>
+<h1>School Menus</h1>
+<p>Breakfast &amp; Lunch</p>
+</div>
+</header>
+<main class="wrap">
+<div class="tools">
+<div class="month"><span data-icon="calendar"></span><h2 id="month"></h2></div>
+<div class="actions">
+<div class="choice" role="group" aria-label="Show meal dates">
+<button id="up" aria-pressed="true">Upcoming</button>
+<button id="all" aria-pressed="false">Full month</button>
+</div>
+<button class="action" id="print" title="Print the displayed menus"><i data-icon="print"></i><span>Print</span></button>
+<a class="action" id="open" title="Open the menu in a new tab to print" target="_blank" rel="noopener" href="./" hidden><i data-icon="open"></i><span>Open</span></a>
+</div>
+</div>
+<div class="sr" role="status" id="status"></div>
+<div id="dates"></div>
+<section id="empty" hidden><h2></h2><p></p></section>
+<section class="daily" id="daily">
+<h2>Available every day</h2>
+<div><i data-icon="bowl"></i><p><b>Breakfast option</b><span id="breakfast"></span></p></div>
+<div><i data-icon="salad"></i><p><b>Lunch options</b><span id="lunch"></span></p></div>
+</section>
+<section id="notice" hidden>
+      <svg class="sc-tree"
+           viewBox="0 0 110 135"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true">
+
+        <!-- Tree trunk -->
+
+        <rect x="48" y="105"
+              width="14" height="22"
+              rx="2" fill="#b98e58"/>
+
+        <!-- Evergreen branches -->
+
+        <path d="M55 16 L28 57 H40
+                 L15 87 H29
+                 L4 115 H106
+                 L81 87 H95
+                 L70 57 H82 Z"
+              fill="#6da68c"/>
+
+        <path d="M55 16 L28 57 H40
+                 L15 87 H29
+                 L4 115 H55 Z"
+              fill="#a2c8b0"/>
+
+        <!-- Snow accents -->
+
+        <path d="M55 16 L36 46
+                 L55 38 L73 46 Z"
+              fill="#edf6f0"/>
+
+        <path d="M20 81 L42 69
+                 L29 88 L16 90 Z"
+              fill="#edf6f0"/>
+
+        <path d="M68 92 L86 103
+                 L102 111 L76 108 Z"
+              fill="#edf6f0"/>
+
+        <!-- Gold star -->
+
+        <polygon points="55,0 59,11 71,11
+                         61,18 65,29 55,22
+                         45,29 49,18 39,11
+                         51,11"
+                 fill="#f5d591"/>
+
+        <!-- Garlands -->
+
+        <path d="M35 54 Q55 66 75 54"
+              fill="none"
+              stroke="#f5d591"
+              stroke-width="2.5"/>
+
+        <path d="M23 83 Q55 101 87 83"
+              fill="none"
+              stroke="#f5d591"
+              stroke-width="2.5"/>
+
+        <!-- Ornaments -->
+
+        <circle cx="45" cy="49" r="4" fill="#b51e36"/>
+        <circle cx="64" cy="63" r="4" fill="#f5d591"/>
+        <circle cx="43" cy="77" r="4" fill="#12365c"/>
+        <circle cx="75" cy="82" r="4" fill="#b51e36"/>
+        <circle cx="28" cy="100" r="4" fill="#b51e36"/>
+        <circle cx="57" cy="102" r="4" fill="#f5d591"/>
+        <circle cx="82" cy="104" r="4" fill="#12365c"/>
+
+      </svg>
+<div><div class="label">Christmas Break &nbsp; · &nbsp; December 18–31</div>
+<h2>Merry Christmas!</h2>
+<p>Wishing all of our Seneca students, staff, and families a wonderful Christmas season filled with joy, warmth, and special memories.</p></div>
+</section>
+<noscript>JavaScript is needed to display the menu. See the <a href="https://www.senecar7.com/food">district food service page</a> for the breakfast and lunch PDFs.</noscript>
+</main>
+<footer><div class="wrap"><p>This institution is an equal opportunity provider. &nbsp; Menu items are subject to change.</p>
+<a href="https://www.senecar7.com/food" target="_blank" rel="noopener">Food service &amp; prices <i data-icon="open"></i></a></div></footer>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const icons={
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/>',
+ open:'<path d="M14 3h7v7m0-7L10 14M10 5H4v15h15v-6"/>',
+ print:'<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>',
+ breakfast:'<path fill="#ffd28c" d="M6 16a6 6 0 0 1 12 0Z"/><path d="M2 16h20M5 20h14M12 3v3M4 7l2 2m14-2-2 2M2 12h1m18 0h1"/>',
+ lunch:'<path fill="#dbeee0" d="M3 16a9 9 0 0 1 18 0Z"/><path d="M1 16h22M4 20h16M12 7V4m-2 0h4M7 13q.6-2 3-3"/>',
+ bowl:'<g stroke-width="1.2"><path d="M3 12q0 7 7 8v1h4v-1q7-1 7-8Zm11-2 6-7q2-1 2 1l-5 7M4 11q0-3 3-3 1-4 5-2l2 3M7 11l1-1m3-1v1M6 15l2 2"/></g>',
+ salad:'<g stroke-width="1.2"><path d="M3 12q0 7 7 8v1h4v-1q7-1 7-8Zm1 0Q0 6 5 7q0-5 5-2l2 4M9 12q1-4 4-4 2-7 5-4 5 1 2 8m-7 0 4-5m-9 5L6 9m-1 7h14"/></g>'
+};
+const icon = name=>'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
+function landscape(winter){
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+ let seed=184;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const use=(name,x,y,s=1)=>'<use href="#'+name+'" transform="translate('+x+' '+y+') scale('+s+')"/>';
+ const snow=winter?'#edf6eb':'#92bca1';
+ const windows=repeat(4,i=>use('windowPane',318+i*33,137)+use('windowPane',572+i*33,137));
+ const forest=repeat(52,i=>use('fir',i*17+rand()*14,214,0.29+rand()*0.56));
+ const dots=repeat(95,i=>'<circle cx="'+rand()*840+'" cy="'+rand()*222+'" r="'+(.6+rand()*1.6)+'" fill="#fff8d7" opacity="'+(.35+.62*rand())+'"/>');
+ const lights=repeat(25,i=>'<circle cx="'+(306+i*17)+'" cy="126" r="2.1" fill="'+['#ffd472','#fff2b9','#fb8876'][i%3]+'"/>');
+ $('scene').innerHTML=`<svg viewBox="0 0 840 260" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <radialGradient id="sky"><stop stop-color="#43857d"/><stop offset="1" stop-color="#0a3939"/></radialGradient>
+ <radialGradient id="glow"><stop stop-color="#ffecb4" stop-opacity=".38"/><stop offset="1" stop-color="#ffecb4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist"><stop stop-color="#0a3939"/><stop offset="1" stop-color="#0a3939" stop-opacity="0"/></linearGradient>
+ <g id="fir"><path fill="currentColor" d="M-3 0v-18h-33l17-24h-10l16-23h-8L0-108l21 43h-8l16 23H19l17 24H3V0Z"/>
+ <path fill="${snow}" d="M0-110l14 29-8-4-6 4-6-5-8 5ZM-12-66l-14 22 14-7 10 2 17-6-20 9-24 4ZM-18-41l-18 23 22-7 8 2 19-7-21 1-6-4-10 6Z"/></g>
+ <g id="windowPane"><rect width="22" height="42" fill="#6c3030"/><rect x="2" y="2" width="18" height="37" fill="#ffd68c"/><path d="M11 2v38M1 16h20" stroke="#8b4937" stroke-width="2"/><path d="M-2 41h26" stroke="${snow}" stroke-width="4"/></g>
+ <path id="spark" fill="#ffe1a1" d="M0-10 2-2 8 0 2 2 0 10-2 2-8 0-2-2Z"/>
+ </defs>
+ <ellipse cx="480" cy="149" rx="353" ry="148" fill="url(#sky)"/>
+ <circle cx="662" cy="54" r="85" fill="url(#glow)"/><circle cx="662" cy="54" r="29" fill="#ffeabb"/>
+ <path d="M0 203Q100 176 176 181T401 143Q581 180 840 137V260H0Z" fill="#367070"/>
+ <g color="#215959" opacity=".94">${forest}</g>
+ <path fill="#b9d6cd" d="M0 195Q256 175 469 193T840 180V260H0Z"/>
+ <g color="#164846">${use('fir',250,218,1.28)}${use('fir',737,219,1.33)}${use('fir',297,208,.96)}</g>
+ <path fill="#a6473b" d="M308 115h399v84H308z"/><path fill="#d4644b" d="M308 134h399v6H308zm0 50h399v7H308Z"/>
+ <path fill="#663336" d="M293 124l34-31h357l37 31z"/><path fill="${snow}" d="M292 119l33-31h361l35 31z"/>
+ <path fill="#93bdb5" d="M317 112h382l13 7H303Z"/>${windows}${winter?lights:''}
+ <path fill="#823634" d="M480 102V56h56v46Z"/><path fill="#173936" d="M473 59l35-34 35 34Z"/>
+ <path fill="${snow}" d="M469 56l39-36 39 36-7 1-32-28-32 28Z"/>
+ <path fill="#ffd589" d="M489 68q6-11 11 0v13h-11Zm14 0q6-11 11 0v13h-11Zm14 0q6-11 11 0v13h-11Z"/>
+ <path d="M508 22V10" stroke="#f7cd7e" stroke-width="2"/><circle cx="508" cy="9" r="3" fill="#ffdf88"/>
+ <path fill="#883636" d="M448 120l60-42 60 42v81H448Z"/><path fill="#bd5340" d="M455 120l53-38 53 38v81H455Z"/>
+ <path fill="#512e2c" d="M437 125l71-52 71 52-9 2-62-43-62 43Z"/><path d="M437 119l71-51 71 51" fill="none" stroke="${snow}" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="508" cy="107" r="12" fill="#fff2c9" stroke="#683431" stroke-width="3"/><path d="M508 98v9l6 3" fill="none" stroke="#522d2a" stroke-width="2"/>
+ <path fill="#173733" d="M484 201v-41a24 24 0 0 1 48 0v41Z"/><path d="M488 159a20 20 0 0 1 40 0ZM489 164h16v22h-16zm22 0h16v22h-16z" fill="#ffdc8e"/>
+ <path stroke="#ffeac3" stroke-width="6" d="M465 138v60m86-60v60M452 133h112M476 199h64m-71 6h78"/>
+ <path fill="${snow}" d="M0 216Q139 187 292 201T526 207Q694 184 840 211V260H0Z"/>
+ <path fill="#b0cec9" d="M480 209q82 11-15 25t-62 26h172q-50-8 1-22t-36-29Z"/>
+ <g color="#0d413c">${use('fir',161,246,1.32)}${use('fir',219,239,.85)}${use('fir',762,247,1.76)}${use('fir',690,229,1.12)}${use('fir',819,258,1.25)}${use('fir',305,224,.63)}</g>
+ <path fill="${snow}" d="M0 231q94-23 247-3t210 32H0Zm840-6q-95-5-222 35h222Z"/>
+ ${dots}${use('spark',299,52)}${use('spark',396,68,.75)}${use('spark',766,34,.8)}${use('spark',209,84,.65)}${use('spark',589,30,.6)}
+ <rect width="275" height="260" fill="url(#mist)"/>
+ </svg>`;
+}
+const central=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
+function centralDay(now=new Date()){
+ const parts=Object.fromEntries(central.formatToParts(now).map(p=>[p.type,p.value]));
+ return [parts.year,parts.month,parts.day].join("-");
+}
+const fmt=(date,opts)=>new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",...opts});
+const dates=Object.keys(meals).sort();
+const months=[...new Set(dates.map(d=>d.slice(0,7)))];
+const query=new URLSearchParams(location.search);
+const embedded=window.self!==window.top || query.get("embed")==="1";
+let full=query.get("view")==="month",today=centralDay();
+let selected=months.includes(query.get("month"))?query.get("month"):null;
+$("print").hidden=embedded;
+$("open").hidden=!embedded;
+$("print").onclick=()=>window.print();
+$("breakfast").textContent=options.breakfast;
+$("lunch").textContent=options.lunch;
+function el(tag,cls,txt){
+ const item=document.createElement(tag);
+ if(cls)item.className=cls;
+ if(txt)item.textContent=txt;
+ return item;
+}
+function card(day,grouped){
+ const item=meals[day],current=day===today;
+ const block=el("article",current?"today":"");
+ const date=el("div","date");
+ const title=el(grouped?"h4":"h3");
+ const time=el("time",null,fmt(day,{weekday:"long"}));
+ time.dateTime=day;
+ time.append(el("span","sr",fmt(day,{month:"long",day:"numeric",year:"numeric"})));
+ title.append(time);
+ const number=el("b",null,String(Number(day.slice(-2))));
+ number.setAttribute("aria-hidden","true");
+ date.append(number,title);
+ if(current){date.append(el("span","flag","Today"));block.setAttribute("aria-current","date")}
+ block.append(date);
+ for(const kind of ["breakfast","lunch"]){
+   const [main,sides]=item[kind];
+   const section=el("div","meal "+kind);
+   const heading=el(grouped?"h5":"h4","mealName");
+   heading.innerHTML=icon(kind)+(kind==="breakfast"?"Breakfast":"Lunch");
+   section.append(heading,el("strong",null,main),el("p",null,sides));
+   const extra=kind==="breakfast"?item["special-label"]:item.campus;
+   if(extra)section.append(el("span","note",extra));
+   block.append(section);
+ }
+ return block;
+}
+function render(){
+ const nowMonth=today.slice(0,7);
+ const month=selected||months.find(m=>m>=nowMonth)||months.at(-1)||nowMonth;
+ const name=fmt(month+"-01",{month:"long",year:"numeric"});
+ const visible=dates.filter(d=>d.startsWith(month)&&(full||d>=today));
+ const winter=month==="2026-12"&&today<=holiday.through;
+ landscape(winter);
+ $("month").textContent=name;
+ if(months.length>1){
+   const select=el("select");select.setAttribute("aria-label","Menu month");
+   for(const m of months) select.add(new Option(fmt(m+"-01",{month:"long",year:"numeric"}),m,false,m===month));
+   select.onchange=()=>{selected=select.value;full=selected<nowMonth;render();$("month").querySelector("select").focus()};
+   $("month").replaceChildren(select);
+ }
+ $("all").setAttribute("aria-pressed",full);
+ $("up").setAttribute("aria-pressed",!full);
+ $("open").href="?month="+month+(full?"&view=month":"");
+ $("dates").replaceChildren();
+ const weeks=new Map();
+ for(const d of visible){
+   const dt=new Date(d+"T12:00:00Z");
+   dt.setUTCDate(dt.getUTCDate()-(dt.getUTCDay()+6)%7);
+   const key=dt.toISOString().slice(0,10);
+   if(!weeks.has(key))weeks.set(key,[]);
+   weeks.get(key).push(d);
+ }
+ for(const week of weeks.values()){
+   const group=el("section","week");
+   const grouped=weeks.size>1;
+   if(grouped){
+     const start=fmt(week[0],{month:"long",day:"numeric"});
+     group.append(el("h3",null,start+(week.length>1?"–"+Number(week.at(-1).slice(-2)):"")));
+   }
+   const grid=el("div","grid"+(week.length===1?" single":week.length>=4?" four":""));
+   grid.style.setProperty("--cols",week.length===5?3:Math.min(4,week.length));
+   for(const day of week)grid.append(card(day,grouped));
+   group.append(grid);$("dates").append(group);
+ }
+ $("notice").hidden=!winter;
+ $("daily").hidden=!visible.length;
+ $("empty").hidden=!!visible.length;
+ $("print").disabled=!visible.length;
+ $("print").hidden=embedded||!visible.length;
+ const next=months.find(m=>m>month&&m>=nowMonth);
+ if(!visible.length){
+   $("empty").querySelector("h2").textContent=month<nowMonth?"No upcoming meals posted for "+fmt(today,{month:"long",year:"numeric"}):"No more meals scheduled for "+name;
+   $("empty").querySelector("p").textContent=(next?"Choose "+fmt(next+"-01",{month:"long"})+" for upcoming meals. ":"Please check back for the next menu. ")+"Select Full month to see all meals for "+name+".";
+ }
+ $("status").textContent=visible.length+" meal dates shown for "+name+".";
+}
+$("up").onclick=()=>{full=false;selected=null;render()};
+$("all").onclick=()=>{full=true;render()};
+function refresh(){
+ const day=centralDay();
+ if(day!==today){today=day;selected=null;render()}
+}
+render();
+setInterval(refresh,60000);
+window.addEventListener("pageshow",refresh);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+</script>
+</body>
+</html>
